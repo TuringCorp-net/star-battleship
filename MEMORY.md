@@ -29,6 +29,12 @@
 ## 调试钩子（?debug=1）
 `window.__game`：`start() / tick(seconds) / addXp(n) / pickFirst() / killAll() / god() / kill() / skipToBoss() / setCam(x,y,zoom)`，以及 world/weapons/prog/ui/renderer。
 
+## Git
+- 仓库：https://github.com/TuringCorp-net/star-battleship （public）
+- 远程走 **SSH**（`git@github.com:...`，~/.ssh/config 已映射 ssh.github.com:443）；`gh` 未登录，建仓用 `GH_TOKEN=~/.dsh/secrets/gh-token`。
+- v2 首发提交 `032b064`，标签 **v2.0.0**（annotated）；`node_modules/dist/.wrangler` 已 ignore。
+- `src/` 已由符号链接改为真实目录（提交前物化，克隆即可构建）。
+
 ## 部署
 ```bash
 export CLOUDFLARE_API_TOKEN=...   # 见 ~/.bashrc
