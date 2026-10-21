@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>星际战舰 — SPACE BATTLESHIP</title>
+  <meta name="theme-color" content="#05070C" />
+  <meta name="description" content="《星际战舰》—— 俯视霓虹街机：三分钟一局的太空弹幕 Roguelike。零外部资源，程序化视听。" />
+  <meta name="color-scheme" content="dark" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070C'/%3E%3Cpath d='M16 4l8 12-8 12-8-12z' fill='none' stroke='%237FE3FF' stroke-width='1.6'/%3E%3Cpath d='M16 9v13' stroke='%23FFC24B' stroke-width='1.4'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="/src/ui/index.css" />
+  <style>
+    /* 首帧防白闪（主样式加载前的临界样式） */
+    html, body { margin: 0; height: 100%; background: #05070C; color: #D8E6F0; overflow: hidden; }
+  </style>
+</head>
+<body data-phase="menu">
+  <canvas id="game" aria-label="星际战舰游戏画面"></canvas>
+
+  <!-- 屏幕空间后处理层（纯 CSS，零资源） -->
+  <div id="fx-vignette" aria-hidden="true"></div>
+  <div id="fx-grain" aria-hidden="true"></div>
+  <div id="fx-scan" aria-hidden="true"></div>
+  <div id="fx-flash" aria-hidden="true"></div>
+
+  <!-- 全部界面由 src/ui/index.ts 构建 -->
+  <div id="ui-root"></div>
+
+  <noscript><p class="noscript">需要启用 JavaScript 才能启动战术终端。</p></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

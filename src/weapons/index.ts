@@ -1,0 +1,1 @@
+export { WeaponSystem } from './system';
