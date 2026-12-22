@@ -142,3 +142,18 @@
 ### 本机实测（2026-12-22）
 - 服务器：2 vCPU（Intel Xeon Platinum 8175M）、1.9GB RAM、28GB 可用磁盘、无 NVIDIA GPU（无 nvidia-smi；仅 /dev/dri/card0）、Playwright 浏览器未安装。
 - 当前 v2 产物：dist 684KB；JS 632KB raw / 174KB gzip；CSS 40KB。
+
+---
+
+## 7. 追加实测：Babylon.js 这台机器能不能编（2026-12-22 晚）
+
+测试工程：``~/.dsh/tmp/babylon-spike``（Vite 6 + TS + ``@babylonjs/core`` 9.40；场景含 PBR、1024 阴影、GlowLayer、2000 粒子、DefaultRenderingPipeline）。
+
+| 写法 | 构建耗时 | 峰值内存 | 产物 |
+| --- | --- | --- | --- |
+| 根路径导入 ``import {...} from '@babylonjs/core'`` | ~5 分钟 | 进程 RSS 1.2GB+（swap 1.4GB） | dist 7.5MB；主 JS 7.2MB（gzip 1.66MB） |
+| 深导入（按模块 ``@babylonjs/core/...``） | **47.6 秒** | **699MB** | dist **2.7MB / 102 文件**；主 JS 1.68MB（gzip 413KB）；全部 JS gzip 约 569KB |
+
+- 首次 ``npm install``：约 1–2 分钟，node_modules 143MB；纯 JS，无原生编译、无 GPU/Emscripten 依赖。
+- 结论：**2 vCPU / 1.9GB 能编，但必须深导入**；全量游戏加入 WebGPU、更多材质/粒子后预计 1–2 分钟、峰值 0.8–1.2GB（估计），必要时用 esbuild 或 GitHub Actions 兜底。产物 2.7MB、单文件 <2MB，远低于 Workers 单文件 25MiB 上限，可直接放现有 Worker。
+- 运行时性能无法在本机测（无 GPU；headless SwiftShader 下 v2 也只有 3–8fps）；需在真实 GPU（用户 Mac）上验帧率。
