@@ -47,7 +47,7 @@ Worker 配置：`wrangler.toml`（assets → dist，SPA 回退，`src/worker.ts`
 - 结论：**UE 5.9 Web 实验性、不适合本游戏**——只走 WebGPU，桌面 Mobile Deferred / 手机 Mobile Forward，Nanite/VSM/硬件光追不支持，Lumen 不明确；首包 74–353MB（MegaJam 实测）、加载 10–27s；需 C++ + Emscripten 6.0.10，8 核 16GB 链接约 25 分钟；本机 2 vCPU/1.9GB/28GB/无 GPU 编不了；Workers 单文件 25MiB 也放不下 wasm。
 - 网页真实引擎：**Babylon.js 9.40**（代码优先，能力最全）、**PlayCanvas 2.25**（带编辑器、运行时小）、**Unity 6.6**（WebGPU 正式，但 Web 仅烘焙 GI、编辑器/云构建重）、**Godot 4.7**（仅 WebGL2，无 WebGPU）。
 - 建议：本游戏走 **Babylon.js 3D/2.5D 重构 v3**（保持 3 分钟即开即玩，首包 2–5MB 量级，同 URL）；先做 1 天视觉垂直切片再决定全量重构；UE5 只考虑原生或 Pixel Streaming；写实新项目另立 charter（PlayCanvas/Unity）。
-- 状态：**等用户点头**，未动线上 v2、未部署。
+- 状态：**用户 2026-12-22 晚暂缓（「先不着急了，晚点再说」）**；未动线上 v2、未部署；报告 + 构建实测已备，随时可开工。
 
 ## Babylon 构建实测（2026-12-22 晚）
 - 本机 2 vCPU / 1.9GB 能编：根路径导入 `@babylonjs/core` 约 5 分钟 / RSS 1.2GB+ / 产物 7.5MB（**不可取**）；按模块深导入 **47.6s / 峰值 699MB / dist 2.7MB（主 JS gzip 413KB）**，可行。→ v3 必须深导入；全量预计 1–2 分钟、0.8–1.2GB，必要时 esbuild/云端构建兜底。
